@@ -1,0 +1,2 @@
+#!/bin/sh
+b=1; [ $1 = right ] && b=2; echo 0 > $S/car$b; [ "$2" = hidden ] || echo 0 > $S/hu$b; echo "[~$(cut -d. -f1 $S/up)s] ** car forgets $1" >> $S/ev

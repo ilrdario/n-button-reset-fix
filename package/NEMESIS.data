@@ -1,0 +1,55 @@
+[nemesis]
+version=1.2
+id=nbutton.resetfix
+name=N Button Reset Fix
+type=service
+package-version=1.0.0
+favicon=icon.png
+short-desc="Stops your N1 and N2 buttons from resetting to N mode."
+detailed-desc="Hyundai N cars can forget what the N buttons on the steering wheel are set to. Choose the modes in the car's own Button settings as usual. They are remembered and set again after a reset. No system files are changed."
+changelog="First release."
+os=CN7N*
+models=any
+depends=usb-handler@>=1.18.0
+postuninstall=scripts/postun.sh
+
+[service.0]
+name=keeper
+kind=sh
+path=svc/keeper.sh
+uid=root
+mode=restart
+
+[setting.0]
+key=enabled
+type=checkbox
+title=Keep My N Buttons
+summary="Choose the modes in the car's Button settings, as always. After a reset they are set again."
+default=1
+applies=service
+
+[setting.1]
+key=status
+type=info
+title=Status
+summary=Starting
+
+[setting.10]
+key=saved-left
+type=hidden
+
+[setting.11]
+key=saved-right
+type=hidden
+
+[setting.12]
+key=notes-left
+type=hidden
+
+[setting.13]
+key=notes-right
+type=hidden
+
+[setting.14]
+key=calls
+type=hidden

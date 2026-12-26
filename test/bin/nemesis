@@ -1,0 +1,2 @@
+#!/bin/sh
+case "$2" in get) cat $S/set.$4 2>/dev/null ;; set) shift 4; [ "$1" = status ] && echo "[$(cut -d. -f1 $S/up)s] STATUS $2" >> $S/ev; echo "$2" > $S/set.$1 ;; esac

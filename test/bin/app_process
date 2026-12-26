@@ -1,0 +1,4 @@
+#!/bin/sh
+echo x >> $S/lookups
+[ -e $S/nocodes ] && exit 1
+echo "WARNING: linker noise"; echo "codes com.hkmc.engineeringmode 210 211 212 213"

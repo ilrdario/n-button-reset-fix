@@ -1,0 +1,13 @@
+#!/bin/sh
+echo "$*" >> $S/calls
+u=$(cut -d. -f1 $S/up)
+if [ $u -lt $(cat $S/svcup 2>/dev/null || echo 0) ]; then echo "Service $2: not found"; exit; fi
+[ "$1" = check ] && { echo "Service $2: found"; exit; }
+case $3 in
+210|211) printf "Result: Parcel(00000000 0000000%s   '........')\n" $(cat $S/hu$(($3-209))) ;;
+212|213) b=$(($3-211))
+    # a tap in the very moment of a send: the note has it, the car gets the older mode last
+    [ $b = 1 ] && [ -e $S/race ] && [ $u -ge 130 ] && { mv $S/race $S/raced; echo 5 > $S/btn_n_left_dr1; }
+    [ -e $S/deaf ] || echo $5 > $S/car$b; cat $S/car$b > $S/hu$b
+    echo "[${u}s] SENT N$b=$5" >> $S/ev; echo "Result: Parcel(00000000    '....')" ;;
+*) echo BAD >> $S/ev;; esac

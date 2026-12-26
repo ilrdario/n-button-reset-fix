@@ -1,0 +1,2 @@
+#!/bin/sh
+echo x >> $S/scalls; case $1 in put) echo $4 > $S/$3 ;; *) cat $S/$3 2>/dev/null || echo null ;; esac

@@ -1,0 +1,4 @@
+#!/bin/sh
+u=$(cut -d. -f1 $S/up); n=$((u+$1)); [ "$1" = 3600 ] && { echo "[${u}s] IDLE" >> $S/ev; kill -9 $PPID; exit; }
+while read -r at cmd; do [ -n "$at" ] || continue; if [ $at -gt $u ] && [ $at -le $n ]; then eval "$cmd"; fi; done < $S/plan
+echo "$n.00 1.00" > $S/up; [ $n -ge $(cat $S/end) ] && kill -9 $PPID; exit 0

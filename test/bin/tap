@@ -1,0 +1,2 @@
+#!/bin/sh
+echo $2 > $S/btn_n_$1_dr1; b=1; [ $1 = right ] && b=2; echo $2 > $S/car$b; echo $2 > $S/hu$b; echo "[~$(cut -d. -f1 $S/up)s] ** owner taps $1=$2" >> $S/ev

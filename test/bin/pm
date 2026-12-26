@@ -1,0 +1,2 @@
+#!/bin/sh
+case $2 in com.hkmc.app.nmode.ui) [ -e $S/notn ] || echo package:/system/app/NMode.apk ;; *) echo package:/system/app/ButtonSettings.apk ;; esac

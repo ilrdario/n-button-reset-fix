@@ -1,0 +1,6 @@
+#!/bin/sh
+u=$(cut -d. -f1 $S/up)
+case $1 in
+    ro.build.product) cat $S/product 2>/dev/null || echo CN7NPE.CAN.0000.V015.011.260206 ;;
+    sys.boot_completed) [ $u -ge $(cat $S/booted 2>/dev/null || echo 0) ] && echo 1 ;;
+esac

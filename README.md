@@ -12,7 +12,7 @@ Choose your modes in the car's own Button settings, as usual. The package rememb
 | --- | --- |
 | 2026 Elantra N, Canada (`CN7NPE.CAN`, 260206) | Tested |
 | Other facelift Elantra N, 2024 and later (`CN7NPE`) | Made for them, not tested yet |
-| Elantra N 2022 and 2023 | Should work, not tested yet. NEMESIS may warn that it may not be compatible, because the head unit can name itself like a regular Elantra. You can install it anyway |
+| Elantra N 2022 and 2023, Kona N | Should work, not tested yet. NEMESIS may warn that it may not be compatible, because the head unit can name itself like a regular Elantra. You can install it anyway |
 | Other N cars with N1 and N2 buttons | May work. NEMESIS warns that it may not be compatible, and you can install it anyway |
 | Veloster N, and cars without those pages | No. It says so and sends nothing |
 
